@@ -1,0 +1,1271 @@
+{
+ "targets": {
+  "gust_inland": {
+   "rule": ">=",
+   "value": 45,
+   "level": "must",
+   "proof": "tested"
+  },
+  "gust_coast": {
+   "rule": ">=",
+   "value": 60,
+   "level": "must",
+   "proof": "tested"
+  },
+  "snow": {
+   "rule": ">=",
+   "value": 3.0,
+   "level": "must",
+   "proof": "tested"
+  },
+  "floor_load": {
+   "rule": ">=",
+   "value": 2.0,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "quake": {
+   "rule": "<=",
+   "value": 1.0,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "soft_ground": {
+   "rule": "<=",
+   "value": 10,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "left_behind": {
+   "rule": "<=",
+   "value": 0,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "u_wall": {
+   "rule": "<=",
+   "value": 0.17,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "u_roof": {
+   "rule": "<=",
+   "value": 0.15,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "u_floor": {
+   "rule": "<=",
+   "value": 0.18,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "cold_night": {
+   "rule": "<=",
+   "value": 1.5,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "hot_day": {
+   "rule": "<=",
+   "value": 2.3,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "coldest_corner": {
+   "rule": ">=",
+   "value": 12.6,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "airtight": {
+   "rule": "<=",
+   "value": 3.0,
+   "level": "must",
+   "proof": "tested"
+  },
+  "rain": {
+   "rule": ">=",
+   "value": 500,
+   "level": "must",
+   "proof": "tested"
+  },
+  "amps": {
+   "rule": "<=",
+   "value": 32,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "trades": {
+   "rule": "<=",
+   "value": 0,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "hookup_hours": {
+   "rule": "<=",
+   "value": 4,
+   "level": "aim",
+   "proof": "tested"
+  },
+  "frost": {
+   "rule": ">=",
+   "value": 12,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "fresh_air": {
+   "rule": ">=",
+   "value": 0.5,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "core": {
+   "rule": "is",
+   "value": true,
+   "level": "must",
+   "proof": "certified"
+  },
+  "fire_kit": {
+   "rule": "<=",
+   "value": 0,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "exits": {
+   "rule": ">=",
+   "value": 2,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "lift": {
+   "rule": "<=",
+   "value": 50,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "crane": {
+   "rule": "<=",
+   "value": 0,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "up_hours": {
+   "rule": "<=",
+   "value": 16,
+   "level": "aim",
+   "proof": "tested"
+  },
+  "down_hours": {
+   "rule": "<=",
+   "value": 8,
+   "level": "aim",
+   "proof": "tested"
+  },
+  "load": {
+   "rule": "<=",
+   "value": 5000,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "container": {
+   "rule": "is",
+   "value": true,
+   "level": "aim",
+   "proof": "calculated"
+  },
+  "rebuilds": {
+   "rule": ">=",
+   "value": 10,
+   "level": "must",
+   "proof": "tested"
+  },
+  "price_m2": {
+   "rule": "<=",
+   "value": 0.8,
+   "level": "must",
+   "proof": "quoted"
+  },
+  "move_cost": {
+   "rule": "<=",
+   "value": 1.0,
+   "level": "aim",
+   "proof": "quoted"
+  },
+  "month_cost": {
+   "rule": "<=",
+   "value": 265,
+   "level": "must",
+   "proof": "quoted"
+  },
+  "area_law": {
+   "rule": "<=",
+   "value": 33.0,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "room": {
+   "rule": ">=",
+   "value": 26,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "headroom": {
+   "rule": ">=",
+   "value": 2.1,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "daylight": {
+   "rule": ">=",
+   "value": 0.1,
+   "level": "must",
+   "proof": "calculated"
+  },
+  "engineer": {
+   "rule": "is",
+   "value": true,
+   "level": "must",
+   "proof": "certified"
+  }
+ },
+ "assumptions": {
+  "winter": {
+   "inside": 20,
+   "outside": -15,
+   "heat_pump": 1.9,
+   "other_power": 3.2,
+   "volts": 220,
+   "leaks": 0.1
+  },
+  "summer": {
+   "latitude": 37,
+   "day": 202,
+   "hottest": 35,
+   "coolest": 26,
+   "inside": 26,
+   "damp_outside": 0.018,
+   "damp_inside": 0.0115,
+   "people": 2,
+   "heat_a_person": 130,
+   "appliances": 300
+  },
+  "loads": {
+   "people": 2.0,
+   "fittings": 0.42,
+   "quake": 0.4,
+   "snow": 3.0
+  },
+  "truck": {
+   "container_length": 5.9,
+   "door_width": 2.34,
+   "door_height": 2.28
+  },
+  "minutes": {
+   "unload": 45,
+   "level_base": 45,
+   "base_rail": 6,
+   "floor_panel": 5,
+   "strip": 3,
+   "wall_panel": 6,
+   "post_or_beam": 8,
+   "roof_panel": 10,
+   "bolt": 1.5,
+   "tie": 4,
+   "roof_cover": 60,
+   "roof_board": 1,
+   "skirt": 4,
+   "opening": 10,
+   "finish": 60,
+   "screw": 20,
+   "taking_down": 0.6,
+   "screw_out": 0.4
+  },
+  "prices": {
+   "skins": 2000,
+   "foam": 6000,
+   "rails": 8000,
+   "locks": 27000,
+   "gaskets": 8000,
+   "glass_fibre": 10000,
+   "second_skins": 4000,
+   "steel": 3000,
+   "stainless": 20000,
+   "plywood": 2500,
+   "vinyl": 5000,
+   "opening": 250000,
+   "roof_cover": 25000,
+   "roof_board": 330000,
+   "post_head": 40000,
+   "blind": 150000,
+   "alarm": 20000,
+   "extinguisher": 40000,
+   "drain_valve": 80000,
+   "lift_and_cradles": 800000,
+   "hour": 45000,
+   "margin": 1.3,
+   "anchors_fixed": 1000000,
+   "anchor": 12800,
+   "post_on_screw": 60000,
+   "first_delivery": 350000,
+   "truck": 350000,
+   "machine": 200000,
+   "day": 200000
+  },
+  "life": {
+   "years": 20,
+   "moves": 10,
+   "interest": 0.02,
+   "repairs": 0.01
+  }
+ },
+ "designs": {
+  "brick-kit": {
+   "gust_inland": {
+    "status": "missed",
+    "value": "33.0"
+   },
+   "gust_coast": {
+    "status": "missed",
+    "value": "33.0"
+   },
+   "snow": {
+    "status": "missed",
+    "value": "2.26"
+   },
+   "floor_load": {
+    "status": "met",
+    "value": "3.71"
+   },
+   "quake": {
+    "status": "met",
+    "value": "0.653"
+   },
+   "soft_ground": {
+    "status": "missed",
+    "value": "50.4"
+   },
+   "left_behind": {
+    "status": "met",
+    "value": "0"
+   },
+   "u_wall": {
+    "status": "missed",
+    "value": "0.172"
+   },
+   "u_roof": {
+    "status": "missed",
+    "value": "0.173"
+   },
+   "u_floor": {
+    "status": "met",
+    "value": "0.168"
+   },
+   "cold_night": {
+    "status": "met",
+    "value": "1.43"
+   },
+   "hot_day": {
+    "status": "missed",
+    "value": "2.52"
+   },
+   "coldest_corner": {
+    "status": "met",
+    "value": "14.0"
+   },
+   "airtight": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "rain": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "amps": {
+    "status": "met",
+    "value": "18.0"
+   },
+   "trades": {
+    "status": "missed",
+    "value": "1"
+   },
+   "hookup_hours": {
+    "status": "missed",
+    "value": "6.30"
+   },
+   "frost": {
+    "status": "missed",
+    "value": "2.75"
+   },
+   "fresh_air": {
+    "status": "missed",
+    "value": "0.379"
+   },
+   "core": {
+    "status": "on paper",
+    "value": "yes"
+   },
+   "fire_kit": {
+    "status": "missed",
+    "value": "2"
+   },
+   "exits": {
+    "status": "met",
+    "value": "7"
+   },
+   "lift": {
+    "status": "met",
+    "value": "48.7"
+   },
+   "crane": {
+    "status": "met",
+    "value": "0"
+   },
+   "up_hours": {
+    "status": "missed",
+    "value": "23.9"
+   },
+   "down_hours": {
+    "status": "missed",
+    "value": "13.3"
+   },
+   "load": {
+    "status": "met",
+    "value": "3,967"
+   },
+   "container": {
+    "status": "met",
+    "value": "yes"
+   },
+   "rebuilds": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "price_m2": {
+    "status": "missed",
+    "value": "1.08"
+   },
+   "move_cost": {
+    "status": "missed",
+    "value": "2.41"
+   },
+   "month_cost": {
+    "status": "missed",
+    "value": "318"
+   },
+   "area_law": {
+    "status": "missed",
+    "value": "35.5"
+   },
+   "room": {
+    "status": "met",
+    "value": "33.9"
+   },
+   "headroom": {
+    "status": "met",
+    "value": "2.26"
+   },
+   "daylight": {
+    "status": "met",
+    "value": "0.188"
+   },
+   "engineer": {
+    "status": "missed",
+    "value": "no"
+   }
+  },
+  "folding-house": {
+   "gust_inland": {
+    "status": "on paper",
+    "value": "60"
+   },
+   "gust_coast": {
+    "status": "on paper",
+    "value": "61"
+   },
+   "snow": {
+    "status": "on paper",
+    "value": "3.50"
+   },
+   "floor_load": {
+    "status": "met",
+    "value": "5.60"
+   },
+   "quake": {
+    "status": "met",
+    "value": "0.250"
+   },
+   "soft_ground": {
+    "status": "met",
+    "value": "10"
+   },
+   "left_behind": {
+    "status": "met",
+    "value": "0"
+   },
+   "u_wall": {
+    "status": "missed",
+    "value": "0.172"
+   },
+   "u_roof": {
+    "status": "met",
+    "value": "0.109"
+   },
+   "u_floor": {
+    "status": "met",
+    "value": "0.167"
+   },
+   "cold_night": {
+    "status": "missed",
+    "value": "1.56"
+   },
+   "hot_day": {
+    "status": "met",
+    "value": "1.75"
+   },
+   "coldest_corner": {
+    "status": "missed",
+    "value": "11.4"
+   },
+   "airtight": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "rain": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "amps": {
+    "status": "met",
+    "value": "18.3"
+   },
+   "trades": {
+    "status": "missed",
+    "value": "1"
+   },
+   "hookup_hours": {
+    "status": "missed",
+    "value": "6.30"
+   },
+   "frost": {
+    "status": "missed",
+    "value": "2.75"
+   },
+   "fresh_air": {
+    "status": "missed",
+    "value": "0.394"
+   },
+   "core": {
+    "status": "on paper",
+    "value": "yes"
+   },
+   "fire_kit": {
+    "status": "missed",
+    "value": "2"
+   },
+   "exits": {
+    "status": "on paper",
+    "value": "3"
+   },
+   "lift": {
+    "status": "missed",
+    "value": "1,670"
+   },
+   "crane": {
+    "status": "missed",
+    "value": "2"
+   },
+   "up_hours": {
+    "status": "on paper",
+    "value": "10"
+   },
+   "down_hours": {
+    "status": "on paper",
+    "value": "8"
+   },
+   "load": {
+    "status": "met",
+    "value": "4,990"
+   },
+   "container": {
+    "status": "missed",
+    "value": "no"
+   },
+   "rebuilds": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "price_m2": {
+    "status": "missed",
+    "value": "1.58"
+   },
+   "move_cost": {
+    "status": "missed",
+    "value": "2.10"
+   },
+   "month_cost": {
+    "status": "missed",
+    "value": "390"
+   },
+   "area_law": {
+    "status": "missed",
+    "value": "33.6"
+   },
+   "room": {
+    "status": "met",
+    "value": "32.2"
+   },
+   "headroom": {
+    "status": "met",
+    "value": "2.32"
+   },
+   "daylight": {
+    "status": "met",
+    "value": "0.310"
+   },
+   "engineer": {
+    "status": "missed",
+    "value": "no"
+   }
+  },
+  "line-kit": {
+   "gust_inland": {
+    "status": "on paper",
+    "value": "46.4"
+   },
+   "gust_coast": {
+    "status": "on paper",
+    "value": "62.3"
+   },
+   "snow": {
+    "status": "on paper",
+    "value": "3.02"
+   },
+   "floor_load": {
+    "status": "met",
+    "value": "3.16"
+   },
+   "quake": {
+    "status": "met",
+    "value": "0.347"
+   },
+   "soft_ground": {
+    "status": "missed",
+    "value": "54.0"
+   },
+   "left_behind": {
+    "status": "met",
+    "value": "0"
+   },
+   "u_wall": {
+    "status": "met",
+    "value": "0.166"
+   },
+   "u_roof": {
+    "status": "met",
+    "value": "0.115"
+   },
+   "u_floor": {
+    "status": "met",
+    "value": "0.175"
+   },
+   "cold_night": {
+    "status": "met",
+    "value": "1.28"
+   },
+   "hot_day": {
+    "status": "met",
+    "value": "2.25"
+   },
+   "coldest_corner": {
+    "status": "met",
+    "value": "13.8"
+   },
+   "airtight": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "rain": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "amps": {
+    "status": "met",
+    "value": "19.2"
+   },
+   "trades": {
+    "status": "met",
+    "value": "0"
+   },
+   "hookup_hours": {
+    "status": "on paper",
+    "value": "2.90"
+   },
+   "frost": {
+    "status": "met",
+    "value": "168"
+   },
+   "fresh_air": {
+    "status": "met",
+    "value": "0.609"
+   },
+   "core": {
+    "status": "on paper",
+    "value": "yes"
+   },
+   "fire_kit": {
+    "status": "met",
+    "value": "0"
+   },
+   "exits": {
+    "status": "met",
+    "value": "6"
+   },
+   "lift": {
+    "status": "met",
+    "value": "42"
+   },
+   "crane": {
+    "status": "met",
+    "value": "0"
+   },
+   "up_hours": {
+    "status": "missed",
+    "value": "17.1"
+   },
+   "down_hours": {
+    "status": "missed",
+    "value": "9.43"
+   },
+   "load": {
+    "status": "met",
+    "value": "3,376"
+   },
+   "container": {
+    "status": "met",
+    "value": "yes"
+   },
+   "rebuilds": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "price_m2": {
+    "status": "missed",
+    "value": "0.913"
+   },
+   "move_cost": {
+    "status": "missed",
+    "value": "1.87"
+   },
+   "month_cost": {
+    "status": "on paper",
+    "value": "246"
+   },
+   "area_law": {
+    "status": "met",
+    "value": "32.5"
+   },
+   "room": {
+    "status": "met",
+    "value": "31.0"
+   },
+   "headroom": {
+    "status": "met",
+    "value": "2.30"
+   },
+   "daylight": {
+    "status": "met",
+    "value": "0.174"
+   },
+   "engineer": {
+    "status": "missed",
+    "value": "no"
+   }
+  },
+  "open-kit": {
+   "gust_inland": {
+    "status": "on paper",
+    "value": "50.4"
+   },
+   "gust_coast": {
+    "status": "missed",
+    "value": "50.9"
+   },
+   "snow": {
+    "status": "on paper",
+    "value": "3.05"
+   },
+   "floor_load": {
+    "status": "met",
+    "value": "3.16"
+   },
+   "quake": {
+    "status": "met",
+    "value": "0.267"
+   },
+   "soft_ground": {
+    "status": "missed",
+    "value": "48.7"
+   },
+   "left_behind": {
+    "status": "met",
+    "value": "0"
+   },
+   "u_wall": {
+    "status": "met",
+    "value": "0.166"
+   },
+   "u_roof": {
+    "status": "met",
+    "value": "0.087"
+   },
+   "u_floor": {
+    "status": "met",
+    "value": "0.175"
+   },
+   "cold_night": {
+    "status": "met",
+    "value": "1.26"
+   },
+   "hot_day": {
+    "status": "met",
+    "value": "2.24"
+   },
+   "coldest_corner": {
+    "status": "met",
+    "value": "14.2"
+   },
+   "airtight": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "rain": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "amps": {
+    "status": "met",
+    "value": "19.1"
+   },
+   "trades": {
+    "status": "met",
+    "value": "0"
+   },
+   "hookup_hours": {
+    "status": "on paper",
+    "value": "2.90"
+   },
+   "frost": {
+    "status": "met",
+    "value": "168"
+   },
+   "fresh_air": {
+    "status": "met",
+    "value": "0.566"
+   },
+   "core": {
+    "status": "on paper",
+    "value": "yes"
+   },
+   "fire_kit": {
+    "status": "met",
+    "value": "0"
+   },
+   "exits": {
+    "status": "met",
+    "value": "6"
+   },
+   "lift": {
+    "status": "met",
+    "value": "43.8"
+   },
+   "crane": {
+    "status": "met",
+    "value": "0"
+   },
+   "up_hours": {
+    "status": "missed",
+    "value": "17.4"
+   },
+   "down_hours": {
+    "status": "missed",
+    "value": "9.66"
+   },
+   "load": {
+    "status": "met",
+    "value": "3,604"
+   },
+   "container": {
+    "status": "met",
+    "value": "yes"
+   },
+   "rebuilds": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "price_m2": {
+    "status": "missed",
+    "value": "0.965"
+   },
+   "move_cost": {
+    "status": "missed",
+    "value": "1.90"
+   },
+   "month_cost": {
+    "status": "on paper",
+    "value": "256"
+   },
+   "area_law": {
+    "status": "met",
+    "value": "32.5"
+   },
+   "room": {
+    "status": "met",
+    "value": "31.0"
+   },
+   "headroom": {
+    "status": "met",
+    "value": "2.30"
+   },
+   "daylight": {
+    "status": "met",
+    "value": "0.174"
+   },
+   "engineer": {
+    "status": "missed",
+    "value": "no"
+   }
+  },
+  "warm-kit": {
+   "gust_inland": {
+    "status": "on paper",
+    "value": "46.4"
+   },
+   "gust_coast": {
+    "status": "on paper",
+    "value": "62.1"
+   },
+   "snow": {
+    "status": "on paper",
+    "value": "3.05"
+   },
+   "floor_load": {
+    "status": "met",
+    "value": "3.09"
+   },
+   "quake": {
+    "status": "met",
+    "value": "0.354"
+   },
+   "soft_ground": {
+    "status": "missed",
+    "value": "55.1"
+   },
+   "left_behind": {
+    "status": "met",
+    "value": "0"
+   },
+   "u_wall": {
+    "status": "met",
+    "value": "0.131"
+   },
+   "u_roof": {
+    "status": "met",
+    "value": "0.112"
+   },
+   "u_floor": {
+    "status": "met",
+    "value": "0.129"
+   },
+   "cold_night": {
+    "status": "met",
+    "value": "0.980"
+   },
+   "hot_day": {
+    "status": "met",
+    "value": "2.16"
+   },
+   "coldest_corner": {
+    "status": "met",
+    "value": "14.1"
+   },
+   "airtight": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "rain": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "amps": {
+    "status": "met",
+    "value": "18.1"
+   },
+   "trades": {
+    "status": "met",
+    "value": "0"
+   },
+   "hookup_hours": {
+    "status": "on paper",
+    "value": "2.90"
+   },
+   "frost": {
+    "status": "met",
+    "value": "168"
+   },
+   "fresh_air": {
+    "status": "met",
+    "value": "0.614"
+   },
+   "core": {
+    "status": "on paper",
+    "value": "yes"
+   },
+   "fire_kit": {
+    "status": "met",
+    "value": "0"
+   },
+   "exits": {
+    "status": "met",
+    "value": "6"
+   },
+   "lift": {
+    "status": "met",
+    "value": "42"
+   },
+   "crane": {
+    "status": "met",
+    "value": "0"
+   },
+   "up_hours": {
+    "status": "missed",
+    "value": "17.1"
+   },
+   "down_hours": {
+    "status": "missed",
+    "value": "9.43"
+   },
+   "load": {
+    "status": "met",
+    "value": "3,534"
+   },
+   "container": {
+    "status": "met",
+    "value": "yes"
+   },
+   "rebuilds": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "price_m2": {
+    "status": "missed",
+    "value": "1.02"
+   },
+   "move_cost": {
+    "status": "missed",
+    "value": "1.87"
+   },
+   "month_cost": {
+    "status": "on paper",
+    "value": "264"
+   },
+   "area_law": {
+    "status": "met",
+    "value": "32.6"
+   },
+   "room": {
+    "status": "met",
+    "value": "30.7"
+   },
+   "headroom": {
+    "status": "met",
+    "value": "2.30"
+   },
+   "daylight": {
+    "status": "met",
+    "value": "0.176"
+   },
+   "engineer": {
+    "status": "missed",
+    "value": "no"
+   }
+  },
+  "wool-floor-kit": {
+   "gust_inland": {
+    "status": "on paper",
+    "value": "46.4"
+   },
+   "gust_coast": {
+    "status": "on paper",
+    "value": "62.3"
+   },
+   "snow": {
+    "status": "on paper",
+    "value": "3.02"
+   },
+   "floor_load": {
+    "status": "met",
+    "value": "3.10"
+   },
+   "quake": {
+    "status": "met",
+    "value": "0.347"
+   },
+   "soft_ground": {
+    "status": "missed",
+    "value": "54.7"
+   },
+   "left_behind": {
+    "status": "met",
+    "value": "0"
+   },
+   "u_wall": {
+    "status": "met",
+    "value": "0.166"
+   },
+   "u_roof": {
+    "status": "met",
+    "value": "0.115"
+   },
+   "u_floor": {
+    "status": "met",
+    "value": "0.176"
+   },
+   "cold_night": {
+    "status": "met",
+    "value": "1.28"
+   },
+   "hot_day": {
+    "status": "met",
+    "value": "2.25"
+   },
+   "coldest_corner": {
+    "status": "met",
+    "value": "13.8"
+   },
+   "airtight": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "rain": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "amps": {
+    "status": "met",
+    "value": "19.2"
+   },
+   "trades": {
+    "status": "met",
+    "value": "0"
+   },
+   "hookup_hours": {
+    "status": "on paper",
+    "value": "2.90"
+   },
+   "frost": {
+    "status": "met",
+    "value": "168"
+   },
+   "fresh_air": {
+    "status": "met",
+    "value": "0.609"
+   },
+   "core": {
+    "status": "on paper",
+    "value": "yes"
+   },
+   "fire_kit": {
+    "status": "met",
+    "value": "0"
+   },
+   "exits": {
+    "status": "met",
+    "value": "6"
+   },
+   "lift": {
+    "status": "met",
+    "value": "46.8"
+   },
+   "crane": {
+    "status": "met",
+    "value": "0"
+   },
+   "up_hours": {
+    "status": "missed",
+    "value": "17.1"
+   },
+   "down_hours": {
+    "status": "missed",
+    "value": "9.43"
+   },
+   "load": {
+    "status": "met",
+    "value": "3,633"
+   },
+   "container": {
+    "status": "met",
+    "value": "yes"
+   },
+   "rebuilds": {
+    "status": "unknown",
+    "value": "?"
+   },
+   "price_m2": {
+    "status": "missed",
+    "value": "0.897"
+   },
+   "move_cost": {
+    "status": "missed",
+    "value": "1.87"
+   },
+   "month_cost": {
+    "status": "on paper",
+    "value": "243"
+   },
+   "area_law": {
+    "status": "met",
+    "value": "32.5"
+   },
+   "room": {
+    "status": "met",
+    "value": "31.0"
+   },
+   "headroom": {
+    "status": "met",
+    "value": "2.30"
+   },
+   "daylight": {
+    "status": "met",
+    "value": "0.174"
+   },
+   "engineer": {
+    "status": "missed",
+    "value": "no"
+   }
+  }
+ },
+ "accepted_losses": [
+  {
+   "design": "brick-kit",
+   "target": "gust_inland",
+   "was": "on paper (47.2)",
+   "now": "missed (33.0)",
+   "because": "The first formulas were too kind. Finite elements of the whole house showed that the cam locks and the bolts through the roof panels are overloaded in a storm, and that foam under weeks of snow holds only part of its short-time strength."
+  },
+  {
+   "design": "brick-kit",
+   "target": "gust_coast",
+   "was": "on paper (63.0)",
+   "now": "missed (33.0)",
+   "because": "The first formulas were too kind. Finite elements of the whole house showed that the cam locks and the bolts through the roof panels are overloaded in a storm, and that foam under weeks of snow holds only part of its short-time strength."
+  },
+  {
+   "design": "brick-kit",
+   "target": "snow",
+   "was": "on paper (3.14)",
+   "now": "missed (2.26)",
+   "because": "The first formulas were too kind. Finite elements of the whole house showed that the cam locks and the bolts through the roof panels are overloaded in a storm, and that foam under weeks of snow holds only part of its short-time strength."
+  }
+ ]
+}

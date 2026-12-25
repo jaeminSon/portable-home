@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portable home calculator</title>
+<meta name="claude:search" content="Calculator for a small portable home. Start from a ready design, move sliders for size, panel thickness, windows and frame, and see the total price, the specification, the heat it loses and the strength it has left change at once. A 3D view of the house shows storm, snow, crowd, earthquake and heat, and can bend it with finite elements.">
+<!-- view.py writes the style, the scripts and the data into this file. Edit the files in page/, not the finished page. -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="met" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></symbol>
+  <symbol id="paper" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></symbol>
+  <symbol id="missed" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></symbol>
+  <symbol id="unknown" viewBox="0 0 16 16"><path d="M5.5 6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.8-1.1 1.6M8 12.2v.1"/></symbol>
+</svg>
+
+<header class="band">
+  <h1 id="finding">Portable home calculator</h1>
+  <p id="about"></p>
+  <div id="houses" role="group" aria-label="The house to start from"></div>
+</header>
+
+<main id="scene">
+  <div id="look">
+    <div id="views" class="pills" role="group" aria-label="What to show on the house"></div>
+    <div id="stage">
+      <canvas id="house" tabindex="0" aria-label="The house in 3D. Drag to turn it, tap a part to see what it is."></canvas>
+      <div id="labels"></div>
+      <div id="zoom"><button type="button" id="closer" aria-label="Closer">+</button><button type="button" id="farther" aria-label="Farther">−</button></div>
+      <p id="part" aria-live="polite"></p>
+    </div>
+    <div id="caption">
+      <div id="build"><button type="button" id="play">Build it</button><input type="range" id="step" min="1" max="8" step="1" aria-label="Building step"></div>
+      <p id="told"></p>
+      <button type="button" id="bend"></button>
+      <div id="ramp"></div>
+    </div>
+  </div>
+  <section id="try" aria-label="Your choices">
+    <dl id="sums" aria-live="polite"></dl>
+    <div id="groups" class="pills" role="group" aria-label="What to change"></div>
+    <p class="hint" id="hint">What one step more does stands below each setting: price, heat lost, weight, and person-hours at every move.</p>
+    <div id="settings"></div>
+    <div class="row"><button type="button" id="undo">Undo</button><button type="button" id="reset">Back to the start</button></div>
+    <div id="search">
+      <h3>Let it search from here</h3>
+      <p>What you set yourself stays. The search turns the rest, and keeps only houses within every limit on strength, warmth, weight and size.</p>
+      <div class="row" id="aims"></div>
+      <label class="check"><input type="checkbox" id="sea" checked> It must stand a storm at the coast too</label>
+      <p id="advice" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<section class="band pair">
+  <div id="price"><h2>Price</h2><p class="big" id="total"></p><p id="more"></p><div id="heaps"></div></div>
+  <div id="spec"><h2>Specification</h2><div id="rows"></div></div>
+</section>
+
+<section class="band" id="proof">
+  <h2>How it holds, stays warm and gets connected</h2>
+  <p class="read">Worked out for the house above, as you have set it.</p>
+  <div id="answers"></div>
+  <div id="elements">
+    <h3>The whole house in finite elements</h3>
+    <p class="read">A second calculation that shares nothing with the formulas but the loads and the strength of each part. The computer cuts the house into small pieces, joins them with springs for every joint, pushes, and looks where it gives. 1 is the limit, with load and safety factors in it.</p>
+    <div class="row" id="sites"></div>
+    <div id="table"></div>
+  </div>
+</section>
+
+<section class="band" id="board" aria-label="Every target">
+  <h2>Every target</h2>
+  <div id="strip"></div>
+  <p class="key" id="key"></p>
+  <p class="read">A bar that reaches the dashed line meets its target; the longer, the better. A thin mark shows the house you started from.</p>
+  <div id="targets"></div>
+</section>
+
+<section class="band" id="tools">
+  <h2>Use it from other tools</h2>
+  <p class="read">This page, a command line, scripts and AI agents all ask the same calculator. This is the house above:</p>
+  <div class="pills" id="doors" role="group" aria-label="Tool"></div>
+  <p id="door"></p>
+  <div id="call"></div>
+</section>
+
+<section class="band" id="site"><h2>To check at every site</h2><p class="read">These depend on the place, so they are not scored.</p><ul id="checks"></ul></section>
+
+<footer class="band"><p id="made"></p></footer>
+
+<noscript><p class="band">This page needs JavaScript. SCORES.md has the same scores.</p></noscript>
+<script type="application/json" id="data"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

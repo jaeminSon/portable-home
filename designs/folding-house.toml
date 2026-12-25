@@ -1,0 +1,320 @@
+name = "Folding house"
+kind = "recorded"       # its strength and joints were calculated elsewhere, with finite elements; the results are recorded here
+about = "Three hinged slices, 2.44 m wide each, that fold to a third and open to 34 m2. 29 insulated panels of 15 types; a truck with a crane at every move."
+
+# ---- what the shared formulas need (heat, summer, frost, current, cost of a month)
+
+[facts]
+inside = 32.2           # m2
+volume = 76.2           # m3
+price = 51.0            # million won, standing on its anchors
+move = 2.1              # million won, with a paid crew and a loader crane
+
+[facts.loss]            # W for each degree, from the two-dimensional joint calculation of December 2026
+panels = 16.3
+"windows and door" = 14.3
+joints = 8.8
+
+[facts.summer]          # sides in turn: south, west, north, east
+walls = [15.0, 8.3, 15.0, 7.2]
+glass = [2.36, 3.06, 2.36, 2.30]
+roof = 32.2
+floor = 32.2
+u = { wall = 0.172, roof = 0.109, floor = 0.167, window = 1.2 }
+sun = { wall = 0.4, roof = 0.3, glass = 0.175 }     # white roof; storm screens that double as outside blinds: 0.5 x 0.35
+
+[services]
+fan = 30
+heat_recovery = 0.75
+riser_pipe = 0.020
+riser_insulation = 0.050
+riser_drains_itself = false
+power = "plug"          # ways to connect, from catalog.toml
+water = "hose"
+sewage = "drain"
+cooling = "split cooler"
+air = "fan"
+wiring = "plug-in skirting"     # or "wires in the panels"
+reach = 0               # m from the house to the site's connections
+
+# ---- recorded readings
+
+[reading.gust_inland]
+value = 60
+proof = "calculated"
+note = "finite elements, two programs: 0.56 of its strength at 45 m/s with a window broken; turned into a speed by the square law"
+
+[reading.gust_coast]
+value = 61
+proof = "calculated"
+note = "finite elements: 0.94 at 60 m/s with a window broken, corner posts in place"
+
+[reading.snow]
+value = 3.5
+proof = "calculated"
+note = "finite elements; over 5 with a prop kit under the roof"
+
+[reading.floor_load]
+value = 5.6
+proof = "calculated"
+note = "0.41 of its strength at 2.0 kPa with 0.42 of fittings"
+
+[reading.quake]
+value = 0.25
+proof = "calculated"
+note = "0.4 g sideways, both ways"
+
+[reading.soft_ground]
+value = 10
+proof = "calculated"
+note = "on four buried plywood mats 1.22 x 4.88 m, 1 m deep; one raft on the coast. On screws alone it needs about 59. The mats add 0.85 t, about 4 million won and two days of work, which load, price and hours here leave out"
+
+[reading.left_behind]
+value = 0
+proof = "calculated"
+note = "screws and mats come out again"
+
+[reading.u_wall]
+value = 0.172
+proof = "calculated"
+
+[reading.u_roof]
+value = 0.109
+proof = "calculated"
+note = "200 mm panels"
+
+[reading.u_floor]
+value = 0.167
+proof = "calculated"
+
+[reading.coldest_corner]
+value = 11.4
+proof = "calculated"
+note = "between two floors; its window frames, at 8.8, can sweat"
+
+[reading.core]
+value = true
+proof = "claimed"
+note = "asked of the maker"
+
+[reading.fire_kit]
+value = 2
+proof = "calculated"
+note = "one alarm and one extinguisher: neither is in the kit"
+
+[reading.exits]
+value = 3
+proof = "claimed"
+note = "the door and two west windows of 0.9 x 1.1 m, if they open fully"
+
+[reading.lift]
+value = 1670
+proof = "calculated"
+note = "an outer slice"
+
+[reading.crane]
+value = 2
+proof = "estimated"
+
+[reading.up_hours]
+value = 10
+proof = "estimated"
+note = "five hours of them the anchors"
+
+[reading.down_hours]
+value = 8
+proof = "estimated"
+
+[reading.load]
+value = 4990
+proof = "calculated"
+note = "4,570 kg and 420 kg of anchors and skirt"
+
+[reading.container]
+value = false
+proof = "calculated"
+note = "2.44 m wide, the door is 2.34"
+
+[reading.price_m2]
+value = 1.58
+proof = "estimated"
+note = "materials 22.8 million won, about 260 factory hours; no maker has quoted"
+
+[reading.move_cost]
+value = 2.1
+proof = "estimated"
+note = "1.2 with your own hands"
+
+[reading.area_law]
+value = 33.6
+proof = "calculated"
+
+[reading.room]
+value = 32.2
+proof = "calculated"
+
+[reading.headroom]
+value = 2.32
+proof = "calculated"
+
+[reading.daylight]
+value = 0.31
+proof = "calculated"
+
+[reading.engineer]
+value = false
+proof = "calculated"
+note = "nobody has been asked yet"
+
+# ---- what it looks like, for view.py: true sizes in m, x from west to east, y up from the ground, z from south to north.
+# home/shape.py says what the numbers of a solid mean. No score depends on this part.
+
+[drawing]
+people = [[5.6, 0, 0.3], [5.7, 0, 2.3]]     # where two people stand, for scale
+
+[[drawing.stage]]
+name = "Ground screws"
+about = "Sixteen ground screws, four under each edge of a slice, levelled. About half of the ten hours."
+
+[[drawing.stage]]
+name = "Slices set down"
+about = "A truck with a crane sets the three folded slices side by side on the screws."
+
+[[drawing.stage]]
+name = "Roofs up, walls down"
+about = "The crane lifts each roof. Its walls hang from it, swing down and are bolted at the foot, windows and door in them."
+
+[[drawing.stage]]
+name = "Joints closed"
+about = "The roof seams are bolted and capped, the skirt goes round the foot."
+
+[[drawing.part]]
+name = "Ground screw"
+stage = 1
+look = "screw"
+pieces = [[0, 0, -2.0, 0.39, 0.038], [0, 0, -1.88, -1.865, 0.075], [-0.12, 0.39, -0.12, 0.12, 0.40, 0.12]]
+at = [[0.3, 0, 0], [1.7, 0, 0], [3.1, 0, 0], [4.5, 0, 0], [0.3, 0, 2.44], [1.7, 0, 2.44], [3.1, 0, 2.44], [4.5, 0, 2.44],
+      [0.3, 0, 4.88], [1.7, 0, 4.88], [3.1, 0, 4.88], [4.5, 0, 4.88], [0.3, 0, 7.32], [1.7, 0, 7.32], [3.1, 0, 7.32], [4.5, 0, 7.32]]
+about = "76 mm tube, 2.0 m deep, pulled to 15 kN in a test."
+
+[[drawing.part]]
+name = "Floor panel"
+stage = 2
+look = "panel"
+pieces = [[0, 0.40, 0, 4.80, 0.545, 2.43]]
+at = [[0, 0, 0], [0, 0, 2.44], [0, 0, 4.88]]
+about = "2.43 × 4.80 m. A slice comes folded: floor, walls and roof lie flat on each other."
+
+[[drawing.part]]
+name = "Kerb"
+stage = 2
+look = "panel"
+pieces = [[0, 0.545, 0, 0.125, 0.67, 7.31], [0.125, 0.545, 0, 4.80, 0.67, 0.125], [0.125, 0.545, 7.185, 4.80, 0.67, 7.31], [4.675, 0.545, 2.44, 4.80, 0.67, 7.185]]
+about = "The walls stand on it, above any puddle."
+
+[[drawing.part]]
+name = "End wall panel"
+stage = 3
+look = "panel"
+box = [0, 0.67, 0, 0.125, 2.853, 2.315]
+along = 2
+opening = [0.645, 1.545, 1.495, 2.595]
+fill = "Window"
+at = [[0, 0, 0.125]]
+about = "Hangs from the roof and swings down as the roof goes up."
+
+[[drawing.part]]
+name = "End wall panel"
+stage = 3
+look = "panel"
+box = [0, 0.67, 0, 0.125, 2.853, 2.305]
+along = 2
+opening = [0.77, 1.67, 1.495, 2.595]
+fill = "Window"
+at = [[0, 0, 4.88]]
+about = "Hangs from the roof and swings down as the roof goes up."
+
+[[drawing.part]]
+name = "End wall panel"
+stage = 3
+look = "panel"
+box = [0, 0.67, 0, 0.125, 2.853, 2.43]
+along = 2
+opening = [0.62, 1.82, 1.695, 2.595]
+fill = "Window"
+at = [[0, 0, 2.44]]
+about = "Hangs from the roof and swings down as the roof goes up."
+
+[[drawing.part]]
+name = "End wall panel"
+stage = 3
+look = "panel"
+box = [4.675, 0.545, 0, 4.80, 2.947, 2.315]
+along = 2
+opening = [0.645, 1.545, 0.555, 2.565]
+fill = "Door"
+at = [[0, 0, 0.125]]
+about = "The one with the door stands on the floor itself."
+
+[[drawing.part]]
+name = "End wall panel"
+stage = 3
+look = "panel"
+box = [4.675, 0.67, 0, 4.80, 2.947, 2.43]
+along = 2
+opening = [0.72, 1.72, 1.495, 2.645]
+fill = "Window"
+at = [[0, 0, 2.44]]
+about = "Hangs from the roof and swings down as the roof goes up."
+
+[[drawing.part]]
+name = "End wall panel"
+stage = 3
+look = "panel"
+box = [4.675, 0.67, 0, 4.80, 2.947, 2.305]
+along = 2
+opening = [0.72, 1.72, 1.495, 2.645]
+fill = "Window"
+at = [[0, 0, 4.88]]
+about = "Hangs from the roof and swings down as the roof goes up."
+
+[[drawing.part]]
+name = "Wall panel"
+stage = 3
+look = "panel"
+box = [0.125, 0.67, 0, 4.675, 2.947, 0.125]
+along = 0
+opening = [1.40, 3.40, 1.495, 2.675]
+fill = "Window"
+at = [[0, 0, 0], [0, 0, 7.185]]
+about = "One piece, 4.53 m long. It swings down last."
+
+[[drawing.part]]
+name = "Corner post"
+stage = 3
+look = "panel"
+pieces = [[0, 0.67, 0, 0.125, 2.853, 0.125], [0, 0.67, 7.185, 0.125, 2.853, 7.31], [4.675, 0.67, 0, 4.80, 2.947, 0.125], [4.675, 0.67, 7.185, 4.80, 2.947, 7.31]]
+about = "Locked to both walls from inside. It stiffens the corner: with the posts out, a coast storm uses 0.96 of the house's strength."
+
+[[drawing.part]]
+name = "Roof panel"
+stage = 3
+look = "roof"
+pieces = [[0, 2.85, 0, 4.80, 3.05, 2.43, 0.099]]
+at = [[0, 0, 0], [0, 0, 2.44], [0, 0, 4.88]]
+about = "20 cm thick. With its walls an outer one weighs 1.06 t: that is what the crane is for."
+
+[[drawing.part]]
+name = "Seam cap"
+stage = 4
+look = "steel"
+pieces = [[0, 3.05, -0.065, 4.80, 3.075, 0.055, 0.099]]
+at = [[0, 0, 2.44], [0, 0, 4.88]]
+about = "Over a row of bolts. An unbolted seam would destroy the house in a storm."
+
+[[drawing.part]]
+name = "Skirt"
+stage = 4
+look = "skirt"
+pieces = [[-0.012, 0.06, -0.012, 0, 0.40, 7.322], [4.80, 0.06, -0.012, 4.812, 0.40, 7.322], [0, 0.06, -0.012, 4.80, 0.40, 0], [0, 0.06, 7.31, 4.80, 0.40, 7.322]]
+about = "Closes the gap under the floor, with vents."

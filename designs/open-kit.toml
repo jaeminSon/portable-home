@@ -1,0 +1,20 @@
+extends = "line-kit"
+name = "Open kit"
+about = "The line kit without posts: its two roof slopes lean on each other, and a steel tube across the eaves at every joint keeps them from sliding apart. One free room, higher in the middle. The slopes press on each other with the whole snow, so they need a thicker roof. For inland sites: at the sea its end walls are the limit."
+
+[panel]
+roof = 0.25
+
+[roof]
+fall = 0.25
+held_by = "ties"
+
+[frame]
+end_rail = "50x50x2.3"
+
+[end_walls]
+plates_inland = 1
+
+[anchors.inland]
+edge = "long"           # the long walls carry the whole roof
+middle = "short"

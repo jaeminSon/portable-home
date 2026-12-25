@@ -1,0 +1,127 @@
+# The first kit, frozen on 25 December 2026. The tests compare it with an independent calculation of that month: do not tune it.
+# A new setting is added here too, with the value that changes nothing.
+
+name = "Study kit"
+kind = "kit"            # its readings are computed by home/*.py
+about = "One insulated panel of 44 kg, pressed in a mould, makes the floor, the walls and the roof. 50 of them on steel tubes and ground screws; two people, no crane."
+
+[house]                 # metres, outside
+length = 8.05           # along the long walls: 7 panels of 1.15
+width = 4.60            # two panels of 2.30
+wall = 2.30             # height of the wall panels
+clearance = 0.40        # from the ground to the base tubes
+corners = "pinwheel"   # "straight": the long walls run the whole length, the end walls stand between them; "pinwheel": each wall starts behind the one before it
+rooms = 1
+
+[panel]
+wall_core = "pressed PIR"       # products in catalog.toml
+roof_core = "pressed PIR"
+floor_core = "pressed PIR"
+width = 1.15            # m
+wall = 0.125            # m, thickness of the panels in each place
+roof = 0.125
+floor = 0.125
+skin = 0.0005           # m of galvanised steel on each face
+core_density = 52       # kg/m3; the strength formulas hold from 38 to 60
+core_conductivity = 0.022       # W/mK, aged
+core_semi_noncombustible = true # asked of the maker; nobody has confirmed it
+rail_width = 0.040      # m, hard-foam edge with the tongue or the groove
+rail_density = 200
+rail_conductivity = 0.04
+skin_stop = 0.060       # m: the inside skin stops this far from every edge, a plastic strip goes on in its place
+locks = 10              # cam locks a panel
+
+[roof]
+fall = 0.025            # m down for each metre from the middle to the long walls
+held_by = "posts"       # "posts": a beam down the middle; "ties": two slopes lean on each other, tubes across at the eaves
+fixing = "bolts"        # "bolts" through every roof panel, or "pins" at its corners, held down by the upright rods and the ridge studs
+rod_every_inland = 1
+rod_every_coast = 1
+extra_board = 0.0       # m of foam board under the roof cover
+
+[look]                  # colours, #rrggbb. The sun a surface takes in follows from its colour
+roof = "#d2d2d2"
+wall = "#e5e5e5"
+door = "#b0483c"
+frame = "#f5f5f5"
+
+[windows]
+count = "auto"          # one less than the panels in a long wall; or a number. Shared between the two long walls
+width = 0.85
+height = 1.25
+sill = 0.85
+u = 1.2                 # W/m2K with the frame, triple glazing
+sun = 0.5               # share of the sun the glass lets in
+opens = 1.0             # share of the width that opens: 1 side-hung, 0.5 sliding, 0 fixed
+shade = 0.0             # share of the sun that outside blinds keep out: 0.65 for a whole blind
+
+[door]
+width = 0.85
+height = 2.0
+u = 1.2
+
+[frame]
+beam = "100x100x3.2"    # base lines and middle beam
+post = "75x75x3.2"
+tie = "50x50x2.3"       # across the eaves, for a roof held by ties
+end_rail = "75x75x3.2"  # under the end walls, for rods to hook on to; used when squared_by = "rods"
+rod = "M10"             # from the eaves to the base, at every wall joint
+spacing = 2.30          # m between posts, and between the anchors along a line
+end_posts = true        # a post at each end wall too; false: the end walls carry the beam's ends
+
+[end_walls]             # what keeps the house square against wind from the side
+squared_by = "panels"   # "panels" locked to each other, or "rods": each panel held by the upright rod at its edge
+rods_inland = false     # two diagonal rods in each end wall
+rods_coast = true
+plates_inland = 0       # pinned plates across each joint of the end walls: their panels then tip together, not one by one
+plates_coast = 0
+
+[anchors]               # ground screws; pull_test is what each must hold in a test at the site, kN
+leaves_nothing = true
+
+[anchors.short]
+shaft = 0.076
+wall = 0.0036
+helix = 0.150
+helices = 1
+length = 2.0
+pull_test = 15
+
+[anchors.long]
+shaft = 0.089
+wall = 0.0040
+helix = 0.200
+helices = 1
+length = 2.5
+pull_test = 24
+
+[anchors.inland]
+edge = "short"
+middle = "long"         # the posts bring the roof's snow down here
+at_corners = 1
+
+[anchors.coast]
+edge = "long"
+middle = "long"
+at_corners = 2
+
+[services]
+fan = 30                # m3 an hour, all day
+heat_recovery = 0.75
+riser_pipe = 0.020      # m outside diameter, 2 mm wall, from the ground to the floor
+riser_insulation = 0.050
+riser_drains_itself = false
+power = "plug"          # ways to connect, from catalog.toml
+water = "hose"
+sewage = "drain"        # or "pumped drain"
+cooling = "split cooler"        # or "one-piece cooler"
+air = "fan"
+wiring = "plug-in skirting"     # or "wires in the panels"
+reach = 0               # m from the house to the site's connections
+
+[fire]
+alarms = 0
+extinguishers = 0
+
+[permission]
+engineer_signed = false

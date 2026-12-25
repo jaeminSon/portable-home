@@ -1,0 +1,17 @@
+extends = "line-kit"
+name = "Warm kit"
+about = "The line kit as warm as it gets before its panels fill the container: thicker walls and floor, the best windows on sale, a fan that gives back nine tenths of the heat."
+
+[house]
+width = 4.33            # 4 panels of 1.00 between two walls of 0.165
+
+[panel]
+wall = 0.165
+roof = 0.195
+floor = 0.165
+
+[windows]
+u = 0.7
+
+[services]
+heat_recovery = 0.9

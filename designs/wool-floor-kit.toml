@@ -1,0 +1,7 @@
+extends = "line-kit"
+name = "Wool-floor kit"
+about = "The line kit with mineral wool in its floor: the cheapest mix found. The wool's price is a Korean glass wool panel's, its strength a European one's: ask one maker for both."
+
+[panel]
+floor_core = "wool"
+floor = 0.210

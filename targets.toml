@@ -1,0 +1,598 @@
+# The goal: a home that can be reused, moved and afforded, in seven categories.
+#
+# This file and assumptions.toml belong to the owner. Agents improve designs; they do not move the goalposts.
+#
+# level    must: the home is not acceptable without it.  aim: better with it.
+# proof    what it takes to call the target met, not just met on paper:
+#          estimated < calculated < tested, quoted or certified (these three need a file in evidence/)
+# rule     ">=" at least, "<=" at most, "is" exactly (yes/no)
+# source   where the number comes from; "owner's choice" where no rule sets it
+# hint     ideas for whoever works on it next, not instructions
+
+[[category]]
+id = "stays_put"
+title = "Stays put"
+covers = "Anchors, frame and roof as one chain, against wind, snow, earthquake and soft ground"
+
+[[category]]
+id = "weather"
+title = "Keeps weather out"
+covers = "Cold, heat, rain, damp and mould"
+
+[[category]]
+id = "services"
+title = "Plugs in"
+covers = "Electricity, water, sewage, air conditioning and fresh air, connected again after every move"
+
+[[category]]
+id = "fire"
+title = "Fire safety"
+covers = "Materials that do not feed a fire, alarms and a second way out. Distance to neighbours is a site check"
+
+[[category]]
+id = "moves"
+title = "Moves and repeats"
+covers = "Weight, truck, hours, and joints that survive many rebuilds"
+
+[[category]]
+id = "cost"
+title = "Lifetime cost"
+covers = "Buying it, moving it and keeping it, for the empty shell on its anchors. No land, energy, kitchen, toilet, fan or air conditioner"
+
+[[category]]
+id = "permission"
+title = "Permission"
+covers = "What the law lets two people stay in"
+
+
+# 1 ---- Stays put
+
+[[target]]
+id = "gust_inland"
+category = "stays_put"
+name = "Gust it stands inland, a window broken"
+unit = "m/s"
+rule = ">="
+value = 45
+level = "must"
+proof = "tested"
+why = "The code's 30 m/s ten-minute wind for most of the country is a gust of about 42 m/s. A load factor of 1.3 comes on top. A broken window lets the wind push from inside as well."
+source = ["owner's choice, above KDS 41 10 15"]
+hint = "See --why gust_inland for the part that gives first. Pull tests on two screws and a loaded mock-up of one corner would prove it."
+
+[[target]]
+id = "gust_coast"
+category = "stays_put"
+name = "Gust it stands on the coast, a window broken"
+unit = "m/s"
+rule = ">="
+value = 60
+level = "must"
+proof = "tested"
+why = "Typhoon Maemi reached 60.0 m/s at Gosan on Jeju in 2003, then the highest gust on record in Korea."
+source = ["https://weekly.khan.co.kr/article/5550"]
+hint = "Uses the coast set: longer screws, two at each corner, diagonal rods in the end walls."
+
+[[target]]
+id = "snow"
+category = "stays_put"
+name = "Snow it carries"
+unit = "kPa"
+rule = ">="
+value = 3.0
+level = "must"
+proof = "tested"
+why = "Older code tables ask 0.5 in Seoul and 3.0 in Gangneung; only Ulleungdo and Daegwallyeong ask more (7.0). This is for the parts above ground: soft_ground covers the ground."
+source = ["http://manual.midasuser.com/kr/egen/170/M_main_menu/M03_Analysis/M03_P02_Loads/M03_P02_T01060_DB1_01.htm"]
+hint = "A loaded roof panel on a 2.2 m span is a cheap first test. Check the ground on the current KDS 41 12 00 map."
+
+[[target]]
+id = "floor_load"
+category = "stays_put"
+name = "People the floor carries"
+unit = "kPa"
+rule = ">="
+value = 2.0
+level = "must"
+proof = "calculated"
+why = "What the code asks of a home's floor, about 200 kg on every square metre, with 0.42 kPa of kitchen, bathroom and furniture already on it."
+source = ["KDS 41 12 00"]
+hint = "Keeps a design from getting light and cheap with panels that are too thin."
+
+[[target]]
+id = "quake"
+category = "stays_put"
+name = "Share of its strength an earthquake uses"
+unit = ""
+rule = "<="
+value = 1.0
+level = "must"
+proof = "calculated"
+why = "Zone I has 0.22 g at 2,400 years; on soft soil that is about 0.5 g for a small stiff house. With a little give it is 0.4 g sideways on the whole weight (assumptions.toml)."
+source = ["https://www.kim2kie.com/res/html/0_formula/00%20Dynamics/KDS%2041/KDS%2041%2017%2000.pdf"]
+hint = "Light houses pass easily. It becomes tight only if the house gets heavy."
+
+[[target]]
+id = "soft_ground"
+category = "stays_put"
+name = "Softest clay it can stand on"
+unit = "kPa"
+rule = "<="
+value = 10
+level = "must"
+proof = "calculated"
+why = "Undrained strength of the clay. Wet paddy and fresh fill are roughly 10 to 25, firm garden soil 50 and more. The anchors must hold the storm's pull and the snow's push there."
+source = ["owner's choice: weak and fragile ground has to be possible"]
+hint = "The folding house does it with buried plywood mats under each line of posts (docs/lessons.md). Fit that to the kit's post lines, or put more and larger helices on the middle screws. An extra set for such ground is fine: say in the design what it adds in weight, price and hours."
+
+[[target]]
+id = "left_behind"
+category = "stays_put"
+name = "Concrete or waste left in the ground"
+unit = "kg"
+rule = "<="
+value = 0
+level = "must"
+proof = "calculated"
+why = "The house leaves and the field stays a field. Every anchor comes out again."
+source = ["owner's choice"]
+hint = "Rules out poured footings, chemical anchors and buried parts that cannot be pulled."
+
+
+# 2 ---- Keeps weather out
+
+[[target]]
+id = "u_wall"
+category = "weather"
+name = "Heat through a wall panel"
+unit = "W/m2K"
+rule = "<="
+value = 0.170
+level = "must"
+proof = "calculated"
+why = "The law's limit for a house's outside wall in the coldest region (중부1). Seoul's region allows 0.240, the south 0.320, Jeju 0.410. A home that moves should pass everywhere."
+source = ["https://04noti.com/u-value-calculator/"]
+hint = "Two millimetres more foam are enough. Watch panel weight, price and the container's width."
+
+[[target]]
+id = "u_roof"
+category = "weather"
+name = "Heat through the roof"
+unit = "W/m2K"
+rule = "<="
+value = 0.150
+level = "must"
+proof = "calculated"
+why = "The same table: 0.150 in both central regions, 0.180 in the south, 0.250 on Jeju."
+source = ["https://04noti.com/u-value-calculator/"]
+hint = "A thin foam board under the roof cover (roof.extra_board) keeps all panels alike."
+
+[[target]]
+id = "u_floor"
+category = "weather"
+name = "Heat through the floor"
+unit = "W/m2K"
+rule = "<="
+value = 0.180
+level = "must"
+proof = "calculated"
+why = "The same table: 0.180 in both central regions, 0.220 in the south, 0.280 on Jeju."
+source = ["https://04noti.com/u-value-calculator/"]
+hint = "The loose boards on top help a little."
+
+[[target]]
+id = "cold_night"
+category = "weather"
+name = "Heat needed on a -15 °C night"
+unit = "kW"
+rule = "<="
+value = 1.5
+level = "must"
+proof = "calculated"
+why = "One plug-in heater must keep the house at 20 °C if the main heating fails. Then no fixed heating has to move with the house."
+source = ["owner's choice"]
+hint = "Windows lose about a quarter of the heat, joints a sixth. See --why cold_night."
+
+[[target]]
+id = "hot_day"
+category = "weather"
+name = "Cooling needed on a sunny 35 °C day"
+unit = "kW"
+rule = "<="
+value = 2.3
+level = "must"
+proof = "calculated"
+why = "One small window air conditioner gives 2.3 to 2.4 kW and its owner can fit it. 35 °C is Korea's heat-wave warning. The house is turned the worst way to the sun."
+source = ["https://plan.danawa.com/info/?nPlanSeq=8557", "https://www.weather.go.kr/w/hazard/heatwave/safety-guide.do"]
+hint = "Sun through glass is the largest part. Outside blinds stop most of it; inside ones do not."
+
+[[target]]
+id = "coldest_corner"
+category = "weather"
+name = "Coldest inside corner on that night"
+unit = "°C"
+rule = ">="
+value = 12.6
+level = "must"
+proof = "calculated"
+why = "With 20 °C and 50 % humidity in the room, a surface below 12.6 °C has air above 80 % humidity on it, and mould can grow. Panel joints only; window frames are not in it yet."
+source = ["ISO 13788's 80 % rule"]
+hint = "Never let the inside steel skin run through a joint. See docs/lessons.md."
+
+[[target]]
+id = "airtight"
+category = "weather"
+name = "Air leaking at 50 Pa"
+unit = "/h"
+rule = "<="
+value = 3.0
+level = "must"
+proof = "tested"
+why = "Korea's airtightness guide (KIAEBS C-1:2013) asks at most 5.0 of any building, 3.0 of energy-saving ones and 1.5 of zero-energy ones. A kit with many joints can only prove this with a fan in the doorway."
+source = ["https://www.jkiaebs.org/articles/xml/0L1j/"]
+hint = "Needs a mock-up: a blower-door test, repeated after rebuilds. Fewer metres of joint make it easier."
+
+[[target]]
+id = "rain"
+category = "weather"
+name = "Wind pressure in a spray test, dry inside"
+unit = "Pa"
+rule = ">="
+value = 500
+level = "must"
+proof = "tested"
+why = "500 Pa is what a 29 m/s gust presses with: rain in a typhoon."
+source = ["owner's choice"]
+hint = "Test one wall corner with the roof edge. Two lines of seal with a drained gap between them do better than one thick seal."
+
+
+# 3 ---- Plugs in
+
+[[target]]
+id = "amps"
+category = "services"
+name = "Current with everything on, on that cold night"
+unit = "A"
+rule = "<="
+value = 32
+level = "must"
+proof = "calculated"
+why = "One 32 A plug is then the only electrical connection."
+source = ["owner's choice"]
+hint = "Heating, water heater and hob add up. A relay that never lets two of them run together would allow a 16 A plug."
+
+[[target]]
+id = "trades"
+category = "services"
+name = "Tradesperson's jobs and panel cuts at a move"
+unit = ""
+rule = "<="
+value = 0
+level = "must"
+proof = "calculated"
+why = "On the house's side of the plugs. A new site's own power, water and sewage connection still needs licensed people once."
+source = ["owner's choice"]
+hint = "The air conditioner's refrigerant pipes are the one left. A window unit, a one-piece unit through a ready-made sleeve, or pre-charged quick couplings would end it."
+
+[[target]]
+id = "hookup_hours"
+category = "services"
+name = "Work to connect everything after a move"
+unit = "person-hours"
+rule = "<="
+value = 4
+level = "aim"
+proof = "tested"
+why = "Two people, two hours."
+source = ["owner's choice"]
+hint = "Put every connection in one place. Time a trial to prove it."
+
+[[target]]
+id = "frost"
+category = "services"
+name = "Hours at -15 °C until the water pipe freezes"
+unit = "h"
+rule = ">="
+value = 12
+level = "must"
+proof = "calculated"
+why = "With the power off and nobody at the tap: a long winter night must not burst the pipe."
+source = ["owner's choice"]
+hint = "Insulation alone does not reach it on a thin pipe. A valve that empties the riser by itself does (services.riser_drains_itself)."
+
+[[target]]
+id = "fresh_air"
+category = "services"
+name = "Fresh air from the fan"
+unit = "/h"
+rule = ">="
+value = 0.5
+level = "must"
+proof = "calculated"
+why = "Half the room's air an hour is what the rule asks of new blocks of 30 homes or more. A tight small house needs it even more."
+source = ["https://www.law.go.kr/LSW/flDownload.do?flSeq=143339983"]
+hint = "A slightly larger fan with heat recovery. It costs a little heat: see cold_night."
+
+
+# 4 ---- Fire safety
+
+[[target]]
+id = "core"
+category = "fire"
+name = "Panel core certified semi-noncombustible"
+unit = ""
+rule = "is"
+value = true
+level = "must"
+proof = "certified"
+why = "The core alone and the finished panel must pass the 준불연 tests, so that the walls do not feed a fire."
+source = ["https://04noti.com/quasi-noncombustible-insulation-guide/"]
+hint = "Ask makers for the approval of the exact panel, edges and cut-outs included. Mineral wool passes more easily but is heavier."
+
+[[target]]
+id = "fire_kit"
+category = "fire"
+name = "Smoke alarms and extinguishers missing"
+unit = ""
+rule = "<="
+value = 0
+level = "must"
+proof = "calculated"
+why = "One alarm in every room and one extinguisher: required in a rural stay shelter, and in homes."
+source = ["https://www.mafra.go.kr/home/5594/subview.do", "https://www.incheon.go.kr/119/NE030101/1913928"]
+hint = "They cost little and weigh 6 kg. Give them a fixed place in the kit."
+
+[[target]]
+id = "exits"
+category = "fire"
+name = "Ways out big enough to climb through"
+unit = ""
+rule = ">="
+value = 2
+level = "must"
+proof = "calculated"
+why = "The door, and in every room to sleep in a window that opens to at least 0.53 m2, 0.51 m wide and 0.61 m high, with its sill no higher than 1.12 m. That is the US home code; no Korean size was found for so small a house."
+source = ["https://revisor.mn.gov/rules/1309.0310/version/2020-03-31T11:43:12-05:00"]
+hint = "Decide how the windows open. Side-hung ones are large enough; a sliding one of 0.85 m opens too narrow. A window air conditioner, though, wants a sliding one."
+
+
+# 5 ---- Moves and repeats
+
+[[target]]
+id = "lift"
+category = "moves"
+name = "Heaviest piece"
+unit = "kg"
+rule = "<="
+value = 50
+level = "must"
+proof = "calculated"
+why = "Two people with 25 kg each. Korea's work-safety list counts lifting 25 kg ten times a day as strain work."
+source = ["https://www.nodong.kr/instruction/406663"]
+hint = "Windows are carried apart from their panels."
+
+[[target]]
+id = "crane"
+category = "moves"
+name = "Crane time at a move"
+unit = "h"
+rule = "<="
+value = 0
+level = "must"
+proof = "calculated"
+why = "It must reach places where no crane can."
+source = ["owner's choice"]
+hint = "A hand-cranked panel lift is allowed."
+
+[[target]]
+id = "up_hours"
+category = "moves"
+name = "Two people put it up, anchors included"
+unit = "h"
+rule = "<="
+value = 16
+level = "aim"
+proof = "tested"
+why = "Two working days."
+source = ["owner's choice"]
+hint = "See --why up_hours for the slowest steps. Fewer pieces, fewer bolts, or anchors that also level the base."
+
+[[target]]
+id = "down_hours"
+category = "moves"
+name = "Two people take it down, anchors out"
+unit = "h"
+rule = "<="
+value = 8
+level = "aim"
+proof = "tested"
+why = "One working day."
+source = ["owner's choice"]
+hint = "Whatever speeds up building helps here too."
+
+[[target]]
+id = "load"
+category = "moves"
+name = "Everything on the truck"
+unit = "kg"
+rule = "<="
+value = 5000
+level = "must"
+proof = "calculated"
+why = "One ordinary 5-tonne truck in one trip, anchors included."
+source = ["owner's choice"]
+hint = "The panels are 60 % of it."
+
+[[target]]
+id = "container"
+category = "moves"
+name = "Fits a 20-foot container"
+unit = ""
+rule = "is"
+value = true
+level = "aim"
+proof = "calculated"
+why = "Then it can be stored and shipped anywhere. The door is 2.34 m wide and 2.28 m high, the inside 5.90 m long."
+source = ["https://globy.com/help-center/containers/container-20"]
+hint = "Panels up to 1.16 m wide can still go in two abreast."
+
+[[target]]
+id = "rebuilds"
+category = "moves"
+name = "Rebuilds in a test, joints still tight"
+unit = ""
+rule = ">="
+value = 10
+level = "must"
+proof = "tested"
+why = "Ten moves in twenty years, as in the monthly cost. After the tenth, airtight and rain must still pass."
+source = ["owner's choice"]
+hint = "Locks and gaskets wear. A mock-up of two walls and a roof edge, opened and closed ten times, is enough to learn from."
+
+
+# 6 ---- Lifetime cost
+
+[[target]]
+id = "price_m2"
+category = "cost"
+name = "Price, standing on its anchors"
+unit = "million won/m2"
+rule = "<="
+value = 0.80
+level = "must"
+proof = "quoted"
+why = "What people can buy today: a ready-made 18 m2 hut for 13.5 million won plus 0.35 million delivery, 0.77 a square metre, with a kitchen and toilet but thin insulation."
+source = ["https://v.daum.net/v/20251008160628213"]
+hint = "See --why price_m2. Panels cut from a cold-store maker's stock, fewer part types, fewer hours."
+
+[[target]]
+id = "move_cost"
+category = "cost"
+name = "One move, with a paid crew"
+unit = "million won"
+rule = "<="
+value = 1.0
+level = "aim"
+proof = "quoted"
+why = "About what it costs to move two ready-made huts of the same total size, 0.35 to 0.5 million won each."
+source = ["https://v.daum.net/v/20251008160628213"]
+hint = "Mostly hours of work. The truck is a fixed part."
+
+[[target]]
+id = "month_cost"
+category = "cost"
+name = "Cost per month over its life"
+unit = "thousand won"
+rule = "<="
+value = 265
+level = "must"
+proof = "quoted"
+why = "The state's standard rent for two people in the cheapest region in 2027. A rented home includes land, kitchen and bathroom, so reaching this is the least."
+source = ["https://www.yugacrew.com/crewletter/juge-2027-gijun-imdaeryo"]
+hint = "Price, repairs and moves over the years in assumptions.toml. A longer proven life counts as much as a lower price."
+
+
+# 7 ---- Permission
+
+[[target]]
+id = "area_law"
+category = "permission"
+name = "Floor area by the law's measure"
+unit = "m2"
+rule = "<="
+value = 33.0
+level = "must"
+proof = "calculated"
+why = "The rural stay shelter (농촌체류형 쉼터) stops at 33 m2. It needs only a report, not a building permit. Measured between the middles of the walls."
+source = ["https://www.mafra.go.kr/home/5594/subview.do"]
+hint = "Six steps of the kit pass, seven do not. Or drop this route and file as a house, which brings the full building rules."
+
+[[target]]
+id = "room"
+category = "permission"
+name = "Floor area inside"
+unit = "m2"
+rule = ">="
+value = 26
+level = "must"
+proof = "calculated"
+why = "Korea's minimum housing standard for two people. It is being raised: 27, 29 and 32 m2 were proposed in November 2026, so more is safer."
+source = ["https://news.jkn.co.kr/post/1110378"]
+hint = "Keeps a design from getting cheap by getting small."
+
+[[target]]
+id = "headroom"
+category = "permission"
+name = "Lowest headroom"
+unit = "m"
+rule = ">="
+value = 2.1
+level = "must"
+proof = "calculated"
+why = "The building rules ask 2.1 m of a room to live in, or under the beam where there is no ceiling."
+source = ["https://www.midascad.com/cad_archive/arhcitectrule-46"]
+hint = "The middle beam decides."
+
+[[target]]
+id = "daylight"
+category = "permission"
+name = "Window area for each m2 of floor"
+unit = ""
+rule = ">="
+value = 0.10
+level = "must"
+proof = "calculated"
+why = "The building rules ask a tenth of the floor for light, and half of that must open."
+source = ["https://www.midascad.com/cad_archive/arhcitectrule-46"]
+hint = "Keeps a design from getting warm and cheap by losing its windows."
+
+[[target]]
+id = "engineer"
+category = "permission"
+name = "A structural engineer has signed it off"
+unit = ""
+rule = "is"
+value = true
+level = "must"
+proof = "certified"
+why = "Everything here is hand formulas and computer models by people who are not licensed. Nobody should sleep in it before an engineer agrees."
+source = ["owner's choice"]
+hint = "Prepare: loads, drawings, --why output for each part, and the pull-test plan."
+
+
+# ---- To check at every site. Not scored: they depend on the place, not on the design.
+
+[[site]]
+name = "Neighbours"
+ask = "Is it at least 3 m from the plot's boundary? Closer than that, a ground floor counts as likely to catch fire from next door."
+source = ["https://www.nepla.ai/law/건축물의 피난·방화구조 등의 기준에 관한 규칙"]
+
+[[site]]
+name = "Road"
+ask = "Does the land touch a road a fire engine can use? The shelter route requires it."
+source = ["https://www.mafra.go.kr/bbs/home/792/584909/download.do"]
+
+[[site]]
+name = "Danger zones"
+ask = "Is it outside disaster-prevention, collapse-risk and natural-disaster zones? The shelter route is closed there."
+source = ["https://www.mafra.go.kr/bbs/home/792/584909/download.do"]
+
+[[site]]
+name = "Papers"
+ask = "Is the farmland at least twice the shelter's area, the temporary-building report filed and the farmland ledger updated? The stay is three years, then as long as the county extends it, and it is not a permanent home."
+source = ["https://www.mafra.go.kr/bbs/home/792/584909/download.do"]
+
+[[site]]
+name = "Ground"
+ask = "Have two anchors been pulled to their test load before anything was built on them? Are there pipes or cables below?"
+source = ["owner's choice"]
+
+[[site]]
+name = "Snow and wind"
+ask = "Do the current code maps ask for more than 3.0 kPa of snow or a 45 m/s gust here (60 on the coast)?"
+source = ["KDS 41 12 00"]
+
+[[site]]
+name = "Electricity"
+ask = "Has an electrician checked the earth and the 30 mA breaker after the move?"
+source = ["owner's choice"]

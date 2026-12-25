@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Work to connect the sewage. At every move, by the distance to the site&#x27;s sewer</title>
+<rect x=".5" y=".5" width="759" height="359" rx="12" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="24" y="38" font-size="19" font-weight="650" fill="#191919" text-anchor="start">Work to connect the sewage</text>
+<text x="24" y="62" font-size="15" font-weight="400" fill="#5f5f5f" text-anchor="start">At every move, by the distance to the site&#x27;s sewer</text>
+<path d="M74 298.0H726" stroke="#e7e7e7"/>
+<text x="64" y="303" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="end">0</text>
+<path d="M74 260.8H726" stroke="#e7e7e7"/>
+<text x="64" y="265.8" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="end">1</text>
+<path d="M74 223.6H726" stroke="#e7e7e7"/>
+<text x="64" y="228.6" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="end">2</text>
+<path d="M74 186.4H726" stroke="#e7e7e7"/>
+<text x="64" y="191.4" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="end">3</text>
+<path d="M74 149.2H726" stroke="#e7e7e7"/>
+<text x="64" y="154.2" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="end">4</text>
+<path d="M74 112.0H726" stroke="#e7e7e7"/>
+<text x="64" y="117" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="end">5</text>
+<text x="74" y="320" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="middle">0</text>
+<text x="182.667" y="320" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="middle">10</text>
+<text x="291.333" y="320" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="middle">20</text>
+<text x="400" y="320" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="middle">30</text>
+<text x="508.667" y="320" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="middle">40</text>
+<text x="617.333" y="320" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="middle">50</text>
+<text x="726" y="320" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="middle">60</text>
+<text x="726" y="342" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="end">metres to the sewer</text>
+<text x="24" y="98" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="start">person-hours</text>
+<path d="M74.0 272.0L92.1 259.6L110.2 247.2L128.3 234.8L146.4 222.4L164.6 210.0L182.7 197.6L200.8 185.2L218.9 172.8L237.0 160.4L255.1 148.0L273.2 135.6L291.3 123.2" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M74.0 283.1L128.3 276.9L182.7 270.7L237.0 264.5L291.3 258.3L345.7 252.1L400.0 245.9L454.3 239.7L508.7 233.5L563.0 227.3L617.3 221.1L671.7 214.9L726.0 208.7" fill="none" stroke="#c2500f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" x="305.333" y="128.16" font-size="15" font-weight="600" fill="#191919" text-anchor="start">drain that falls by itself</text>
+<text paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" x="617.333" y="249.12" font-size="15" font-weight="600" fill="#191919" text-anchor="middle">pump and thin hose</text>
+</svg>

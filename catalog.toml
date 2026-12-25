@@ -1,0 +1,198 @@
+# What can be bought, and the ways to join it: panel cores, rods, drains, coolers. Prices in won, 2026, before the factory's margin.
+# Add a product when it is cheaper, stronger or quicker. Every number needs a source, or the word "estimate" beside it.
+# A design names its products ([panel] core = "PIR"); a value of the same name in the design replaces the one here.
+
+# ---- panel cores, between two galvanised steel skins
+# core_shear, core_crush: kPa. wrinkle: MPa, the pressure at which a pressed skin buckles into the core. All as declared (95 % of panels are better).
+# weeks: what is left of core_shear under a load that lies for weeks, like snow. core_shear_modulus: MPa.
+# creep: how much such a load adds to the bending by shear in 2,000 hours.
+# price_m2 + price_mm x thickness in mm: won for a square metre of finished panel with 0.5 mm skins, from sellers' lists. Nobody has quoted.
+
+[core."pressed PIR"]
+about = "PIR foam pressed one panel at a time, with hard-foam edges and cam locks. Its price is counted from kilograms and hours, its strength from its density (home/stays_put.py)."
+made = "press"
+weeks = 0.4                     # what EN 14509 takes for foam nobody has tested for weeks
+creep = 2.4                     # the same
+
+[core.PIR]
+about = "PIR foam from a continuous line: the ordinary cold-store panel, cut to length."
+made = "line"
+core_density = 40
+core_conductivity = 0.022       # aged
+core_shear = 70                 # 72 and 64 in another maker's tests, 150 and 165 mm thick
+core_shear_modulus = 2.0        # 1.98 and 1.84 there
+weeks = 0.5
+wrinkle = 117
+core_crush = 80
+creep = 2.4
+core_semi_noncombustible = true # asked of the maker; nobody has confirmed it
+price_m2 = 14000
+price_mm = 285                  # 100 mm: 38,000 to 45,000; 150: 49,000 to 58,000; 200: 65,000 to 75,000
+source = ["https://www.kiwa.com/495987/globalassets/germany/veroffentlichte-epds/epd-paneles-aislantes-peninsulares-221-en.pdf",
+    "https://storage.mtender.gov.md/get/fbeea2d6-023f-4d0e-9f22-d4fa3fe125ba-1730189044937",
+    "https://blog.hansungshowcase.kr/uretanpannel-gagyeok-2026nyeon-dangapyo-wanbyeok-bunseok-sigot-jeon-pildok"]
+
+[core.wool]
+about = "Light mineral or glass wool from a continuous line. It does not burn, costs least and insulates least. The price is Korean glass wool; the strength is a European light mineral wool panel's."
+made = "line"
+core_density = 58
+core_conductivity = 0.039
+core_shear = 38                 # 45, 40 and 36 for 152, 198 and 232 mm
+core_shear_modulus = 2.5
+weeks = 0.7                     # declared for the same maker's heavier wool
+wrinkle = 105
+core_crush = 55
+creep = 0.4
+core_semi_noncombustible = true
+price_m2 = 14000
+price_mm = 100                  # 75 mm: 21,240; 150: 29,580; 200: 34,140
+source = ["https://www.ruukki.com/docs/default-source/b2b-documents/sandwich-panels/dop_32_mw_ala_-stainless_panels_20161010_en.pdf?sfvrsn=1637269805764270000",
+    "https://www.sintefcertification.no/product/download/6634", "https://panel365.co.kr/"]
+
+[core."fire-safe EPS"]
+about = "Polystyrene foam treated to pass as semi-noncombustible. The cheapest foam. Its price and conductivity are makers' figures; its strength is an estimate until one of them shows a test."
+made = "line"
+core_density = 25               # estimate
+core_conductivity = 0.035
+core_shear = 60                 # estimate
+core_shear_modulus = 2.5        # estimate
+weeks = 0.4                     # what EN 14509 takes for foam nobody has tested
+wrinkle = 90                    # estimate
+core_crush = 80                 # estimate
+creep = 2.4
+core_semi_noncombustible = true # asked of the maker; nobody has confirmed it
+price_m2 = 8400
+price_mm = 160                  # 100 mm: 24,400; 125: 28,400
+source = ["https://panel365.co.kr/", "https://view.asiae.co.kr/article/2021042009545388824"]
+
+# ---- what a panel from the line still needs in the factory
+[finish]
+channel_kg = 2.5                # folded steel, 1.5 mm, over the outer end of floor and roof panels, kg a metre: it hands the wall's load past the foam
+channel_steel = 0.0015          # m
+block = 0.04                    # m of hard foam set into the inner end of floor and roof panels, where they rest on the middle line
+block_density = 200
+block_conductivity = 0.045
+angle_kg = 1.4                  # steel angle, 60 x 60 x 1.5 mm, riveted to a wall panel's foot and head, kg a metre; pins go through it
+end_angle_kg = 2.1              # the same on the end walls, 120 mm tall: it spreads what the rods and the wind put on a panel's corners
+cap_kg = 0.45                   # plastic cap on a wall panel's foot and head, kg a metre
+cap_price = 6000                # a kg
+cut_hours = 0.42                # cutting, slot in the inside skin, caps, angle and seal: hours a panel. Estimate
+rivets = 24                     # a metre of angle or channel
+rivet_kn = 0.77                 # design strength of one 5.5 mm fastener in one 0.5 mm skin: 4.2 x root(d) x t^1.5 x 360 / 1.25, from tests
+rivet_source = ["https://publikationen.bibliothek.kit.edu/1000023526/1770941"]
+plate_kg = 1.3                  # folded plate of 5 mm over each upright rod: two pins into the steel edges of the two roof panels beside it
+pin_kg = 0.12                   # 12 mm pin with its foot, on the base tubes at every floor seam
+corner_kg = 0.16                # plate of 2 mm with a hole for a pin, riveted under the skin at a panel's inner corner
+corner_hours = 0.025            # fitting it. Estimate
+corner_kn = 7.7                 # what one holds sideways: 10 rivets
+lip_kn = 10.0                   # the same for a pin in the 1.5 mm steel edge: 2.5 x 0.77 x 360 x 12 x 1.5 / 1.25
+lip_backed_kn = 23.0            # with a corner plate of 2 mm behind it, as a roof held by ties needs at the eaves
+link_kg = 0.5                   # plate with two pins across a joint of an end wall
+link_corner_kg = 0.22           # what it hooks into on each panel: a corner plate with 14 rivets
+link_kn = 10.8
+stud_kg = 0.3                   # stainless M12 stud on the middle beam, so that little cold comes in through it
+stud_plate_kg = 1.2             # its plate: four pins hold the corners of the four roof panels that meet there
+stud_kn = 42.0                  # A4-70: 84.3 x 0.9 x 700 / 1.25
+spring_price = 3000             # disc springs under each rod's nut: they keep it tight when the sun stretches it. Estimate
+
+# ---- steel rods from the eaves to the base: area mm2, design strength kN, kg a metre
+[rod.M10]
+area = 58
+strength = 11.136               # ordinary steel, 240 / 1.25
+kg = 0.62
+[rod."M10 strong"]
+area = 58
+strength = 33.4                 # class 8.8: 0.9 x 800 / 1.25
+kg = 0.62
+[rod."M12 strong"]
+area = 84.3
+strength = 48.5
+kg = 0.89
+
+# ---- minutes for two people, for the parts assumptions.toml does not know. Estimates
+[minutes]
+rod = 3                         # hang it in, tighten one nut
+link = 1                        # one plate between two end wall panels
+stud = 2                        # plate and nut on one ridge stud
+ridge_cap = 15                  # the whole ridge
+clip = 0.5                      # floor panel to the middle tube
+tie_across = 5                  # one tie across the eaves
+
+# ---- connections at a move
+# person_hours: at the house. For each metre to the connection on the site: minutes_m for two people, price_m in won. price: more than the ordinary way costs. Estimates
+[connect.plug]
+name = "Power: one 32 A plug"
+person_hours = 0.2
+trade = false
+minutes_m = 0.5
+price_m = 8000                  # rubber cable 3 x 6 mm2
+[connect.hose]
+name = "Water: riser with a hose coupling, through the floor hatch"
+person_hours = 0.5
+trade = false
+minutes_m = 1
+price_m = 12000                 # 20 mm pipe in foam with a heating cable, on the ground
+[connect.drain]
+name = "Sewage: 100 mm drain with a rubber coupling, through the floor hatch"
+person_hours = 0.7
+trade = false
+minutes_m = 6                   # supports, and a fall of 1 in 80
+price_m = 9000
+[connect."pumped drain"]
+name = "Sewage: pump box with a 32 mm hose, through the floor hatch"
+person_hours = 0.4
+trade = false
+minutes_m = 1
+price_m = 4000
+price = 700000
+[connect."split cooler"]
+name = "Air conditioner: split unit, refrigerant pipes made up and filled on site"
+person_hours = 4.0
+trade = true
+[connect."one-piece cooler"]
+name = "Air conditioner: one-piece unit into its two sleeves"
+person_hours = 0.6
+trade = false
+price = 900000                  # more than a split unit with its fitter
+heat_pump = 1.25                # heat out for power in at -15 degrees: 1.25 and 1.60 in two data sheets of one maker. 1.2 to 1.3 kW of heat, 2.4 kW of cooling, 41 kg, two holes of 150 mm
+source = ["https://www.nyc.gov/assets/buildings/pdf/ECRIC_8.10.21_210.11(C)(4)_210.23(A)(2)_PTAC_Heat_Pump.pdf",
+    "https://images.greenbuildingadvisor.com/app/uploads/2021/04/29105703/HPAC-2.0-Technical-Specifications.pdf"]
+[connect.fan]
+name = "Fresh air: fan into its sleeve"
+person_hours = 0.3
+trade = false
+price = 350000                  # through the wall, up to 60 m3/h, gives back 75 % of the heat
+price_recovery = 1500000        # more for a better one: for each 1.0 above 0.75
+[connect."plug-in skirting"]
+name = "Inside wiring: skirting duct with plug-in sockets and lights"
+person_hours = 0.6              # eight pieces that plug into each other, a box beside the door; no wire in any panel
+trade = false
+price = 450000                  # box with breakers, 20 m of duct, 8 sockets, 3 lights
+source = ["https://www.wieland-electric.com/en/home/wieland-prefab/"]
+[connect."wires in the panels"]
+name = "Inside wiring: tubes in the panels, wires pulled on site"
+person_hours = 10.0
+trade = true
+price = 600000
+
+# ---- windows: assumptions.toml has the price of an ordinary one with triple glazing
+[window]
+better = 400000                 # won a m2 more for each W/m2K below 1.2. Estimate
+less_sun = 150000               # won a m2 more for each 1.0 of the sun it keeps out beyond half: a glass that lets 0.4 in costs 15,000 more. Estimate
+
+# ---- how far things reach before they need another way
+[reach]
+cable = 6.0                     # mm2 of copper in the plug's cable
+volts_lost = 0.03               # share of the voltage that may be lost on the way (IEC 60364 asks for 3 % to lights)
+tap = 12.0                      # litres a minute
+pipe = 0.016                    # m, inside of the water pipe
+bar_lost = 100                  # kPa of pressure that may be lost
+drain_fall = 0.0125             # 1 in 80
+
+# ---- what heat costs in a year, for the page and docs/proof.md. No target asks for it.
+[energy]
+degree_days = 2700              # Seoul, days times degrees below 18. Estimate: no official normal was found
+price_kwh = 230                 # won for the last units a home uses, 214.6 and surcharges, without tax
+season = 2.5                    # heat out for power in over a winter, one-piece unit. Estimate
+source = ["https://dnublog.co.kr/2026/07/05/2026-%EC%A3%BC%ED%83%9D%EC%9A%A9-%EC%A0%84%EA%B8%B0%EC%9A%94%EA%B8%88-%EB%88%84%EC%A7%84%EA%B5%AC%EA%B0%84%EA%B3%BC-7%C2%B78%EC%9B%94-%EC%A0%81%EC%9A%A9-%EA%B8%B0%EC%A4%80/",
+    "https://www.newsis.com/view/NISX20261222_0003919816"]
