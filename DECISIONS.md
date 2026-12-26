@@ -12,6 +12,8 @@ the old one. Everything that is not listed here is open: take the best solution 
   to the total price and the specification.
 - **D-9 Strength is shown, not claimed:** by such as finite elements, for walls, floor and roof, against wind, rain, snow and slipping.
 - **D-10 Choices are continuous** wherever a maker can make any size. Colours are free, as hex codes.
+- **D-12 MIT licence,** so that other tools can build on this: anyone may use, change and sell it if the copyright notice goes along. Code from
+  elsewhere comes in only if its own licence allows that.
 
 **By the first agent, open to the owner's veto**
 

@@ -104,3 +104,9 @@ It is a study, not a structural design and not legal advice. Nothing was built o
 similar products. Prices are estimates within about 25 %, and no maker has quoted. Insulation limits, standard rents and the fire-class
 rules were read on secondary pages, not in the official texts. Nobody should sleep in this house before a licensed engineer has
 checked it and the ground screws have been pulled at the site.
+
+## Licence
+
+[MIT](LICENSE). Use the code, the designs and the texts in your own tools and houses, change them and sell them, as long as the copyright
+notice goes along. It comes without any warranty, and it says nothing about patents: [these](docs/designs.md#patents-to-stay-clear-of) are the
+ones to stay clear of. Documents by others in `evidence/` stay theirs.
