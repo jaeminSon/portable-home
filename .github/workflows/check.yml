@@ -1,0 +1,34 @@
+name: check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Tests
+        run: python3 -m unittest
+      - name: Scores
+        run: python3 check.py
+      - name: The page can be made
+        run: python3 view.py --no-open
+      - name: Nothing got worse
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 check.py --ratchet
+          old="$RUNNER_TEMP/old.json"
+          if [ -n "$GITHUB_BASE_REF" ]; then
+            # A pull request: compare with the branch it goes into. A change to the owner's files fails here on purpose.
+            if git show "origin/$GITHUB_BASE_REF:baseline.json" > "$old"; then
+              python3 check.py --ratchet --against "$old"
+            fi
+          elif git show "$BEFORE:baseline.json" > "$old" 2> /dev/null; then
+            # A push: compare with what was there before, and only warn.
+            python3 check.py --ratchet --against "$old" || echo "::warning::A target, an assumption or a score changed for the worse. Did you mean it?"
+          fi

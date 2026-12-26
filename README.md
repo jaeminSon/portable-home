@@ -93,6 +93,8 @@ Three things keep the work honest:
 - **The targets are yours.** Agents are told not to touch `targets.toml` or `assumptions.toml`, and `check.py --ratchet` reports it if one does.
 - **A calculation is not a proof.** Strength, airtightness, price and fire class stay "on paper" until a test, quote or certificate is in `evidence/`. Product data better than anything known to be on sale is refused.
 - **Scores do not slip quietly.** `--ratchet` compares with `baseline.json`. A score may fall only with a written reason, which then stands in `SCORES.md`.
+  GitHub checks the same: a pull request that changes a target fails on purpose, and you merge it yourself if you meant it;
+  a push straight to the main branch only gets a warning.
 
 You change a target like this: edit `targets.toml`, then `python3 check.py --accept --owner`.
 
